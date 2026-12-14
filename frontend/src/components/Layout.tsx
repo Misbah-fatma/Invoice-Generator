@@ -112,7 +112,7 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 }
 
 export function Layout() {
-  const { state, setTheme, sync } = useStore()
+  const { state, setTheme } = useStore()
   const { user, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { apiUrl } from './api.ts'
 import { calcDocument, round2 } from './calc.ts'
 import { blankDocument, nextCode, nextNumber } from './factory.ts'
 import { addDays, todayISO } from './format.ts'
@@ -172,7 +173,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ;(async () => {
       let next = load()
       try {
-        const response = await fetch('/api/workspace', { credentials: 'include' })
+        const response = await fetch(apiUrl('/api/workspace'), { credentials: 'include' })
         if (response.ok) {
           const data = (await response.json()) as Partial<AppState> | null
           if (data?.company && Array.isArray(data.documents) && Array.isArray(data.clients)) {
@@ -201,7 +202,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     const timer = setTimeout(() => {
       setSync('saving')
-      fetch('/api/workspace', {
+      fetch(apiUrl('/api/workspace'), {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

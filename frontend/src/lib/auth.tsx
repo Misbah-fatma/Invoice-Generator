@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { apiUrl } from './api.ts'
 
 export type Account = { id: string; name: string; email: string }
 
@@ -29,7 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancel = false
     ;(async () => {
       try {
-        const response = await fetch('/api/auth/me', { credentials: 'include' })
+        const response = await fetch(apiUrl('/api/auth/me'), { credentials: 'include' })
         if (response.ok && !cancel) setUser((await response.json()) as Account)
       } catch {
         /* The sign-in screen is shown when the session cannot be read. */
@@ -47,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ready,
       login: async (email, password) => {
         try {
-          const response = await fetch('/api/auth/login', {
+          const response = await fetch(apiUrl('/api/auth/login'), {
             method: 'POST',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
@@ -62,7 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       register: async (name, email, password) => {
         try {
-          const response = await fetch('/api/auth/register', {
+          const response = await fetch(apiUrl('/api/auth/register'), {
             method: 'POST',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
@@ -77,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       logout: async () => {
         try {
-          await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
+          await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' })
         } catch {
           /* Clearing the local session still returns to the sign-in screen. */
         }
