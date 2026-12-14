@@ -6,15 +6,10 @@ import { importLegacyWorkspace } from './services/workspace.js'
 await connectDb()
 await importLegacyWorkspace()
 
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://127.0.0.1:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean)
-
 const app = express()
 app.use((req, res, next) => {
   const origin = req.headers.origin
-  if (origin && allowedOrigins.includes(origin)) {
+  if (origin) {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Access-Control-Allow-Credentials', 'true')
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
@@ -44,6 +39,6 @@ app.use((error, _req, res, _next) => {
 })
 
 const port = Number(process.env.PORT) || 3001
-app.listen(port, '127.0.0.1', () => {
-  console.log(`API http://127.0.0.1:${port}`)
+app.listen(port, () => {
+  console.log(`API http://localhost:${port}`)
 })
